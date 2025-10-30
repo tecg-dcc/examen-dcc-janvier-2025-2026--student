@@ -1,0 +1,15 @@
+{
+  "name": "memory",
+  "version": "1.0.0",
+  "description": "examen-dcc-janvier-2025-2026",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Daniel <daniel.schreurs@hepl.be>",
+  "license": "ISC",
+  "devDependencies": {
+    "sass-embedded": "^1.93.2",
+    "vite": "^7.1.12"
+  }
+}

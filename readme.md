@@ -75,3 +75,4 @@ Voici une version corrigée et améliorée au format Markdown :
 **Bonus :**
 
 - Empêchez l’utilisateur de cliquer sur plus de **deux cartes** en même temps.
+- Mettez à jour la fonction `settings.getFeedback` de sorte décomposer les minutes et les secondes, seulement si cela est nécessaure. Par exemple pour 30 secondes le message sera : 30 secondes. Tandis que que pour 130 secondes le message sera : 2 minutes et 10 secondes.

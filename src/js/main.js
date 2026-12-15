@@ -12,8 +12,7 @@ const memory = {
         this.formElement = document.querySelector(s.formSelector);
         this.templateElement = document.getElementById(s.templateCardID);
         this.reset();
-    },
-    reset() {
+    }, reset() {
         this.firstCard = null;
         this.secondCard = null;
         this.dialogElement.close();
@@ -39,6 +38,11 @@ const memory = {
         }
         this.firstCard = null;
         this.secondCard = null;
+
+        if (this.gameStatus.goodCards === cards.length) {
+            this.stopTimer();
+            this.displayModal();
+        }
 
     }, startTimer() {
         if (this.intervalID === null) {
@@ -86,19 +90,19 @@ const memory = {
     }, stopTimer() {
         clearInterval(this.intervalID);
         this.intervalID = null;
+    }, stopGame() {
+        this.stopTimer();
     }, updateTime() {
         this.remainingTime--;
         if (this.remainingTime === 0) {
-            this.stopTimer();
-            this.gameOver();
+            this.stopGame();
         }
         this.displayTime();
     }, displayTime() {
         const minutes = Math.trunc(this.remainingTime / 60);
         const seconds = this.remainingTime % 60;
         this.timerElement.textContent = `${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
-    },
-    gameOver() {
+    }, displayModal() {
         this.dialogElement.showModal();
         this.feedbackElement.textContent = s.getFeedback(this.gameStatus.goodCards, this.gameStatus.wrongCards, s.maxTimeLeft - this.remainingTime)
     }

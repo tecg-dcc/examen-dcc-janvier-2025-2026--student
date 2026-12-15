@@ -10,6 +10,7 @@ const memory = {
         this.feedbackElement = document.querySelector(s.feedbackSelector);
         this.timerElement = document.querySelector(s.timerSelector);
         this.formElement = document.querySelector(s.formSelector);
+        this.templateElement = document.getElementById(s.templateCardID);
         this.reset();
     },
     reset() {
@@ -48,14 +49,13 @@ const memory = {
     }, isPlaying() {
         return this.firstCard !== null && this.secondCard !== null
     }, play(evt) {
-
         if (this.isPlaying()) {
             return
         }
-
         this.startTimer();
         evt.currentTarget.classList.remove(s.flippedClass);
-        if (this.firstCard === null && this.secondCard === null) {
+
+        if (this.firstCard === null) {
             this.firstCard = evt.currentTarget;
         } else {
             // Ici on a les deux cartes !
@@ -64,6 +64,8 @@ const memory = {
                 this.compareCards();
             }, s.flipDelay);
         }
+
+
     }, addEventListeners() {
         document.querySelectorAll(s.cardSelector).forEach((cardElement) => {
             cardElement.addEventListener('click', (evt) => {

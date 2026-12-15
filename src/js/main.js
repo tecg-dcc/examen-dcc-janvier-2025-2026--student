@@ -8,15 +8,22 @@ const memory = {
         this.firstCard = null;
         this.secondCard = null;
         this.cardContainerElement = document.querySelector(s.cardContainerSelector);
+        this.dialogElement = document.querySelector(s.dialogSelector);
+        this.feedbackElement = document.querySelector(s.feedbackSelector);
         this.timerElement = document.querySelector(s.timerSelector);
+        this.formElement = document.querySelector(s.formSelector);
         this.remainingTime = s.maxTimeLeft;
         this.intervalID = null;
-
-
-        // TODO : shuffle cards
+        this.shuffleCardElements();
         this.generateCardElements();
         this.addEventListeners();
         this.displayTime();
+    },
+    shuffleCardElements() {
+        for (let i = 0; i < cards.length; i++) {
+            const randomIDX = Math.floor(Math.random() * cards.length);
+            [cards[i], cards[randomIDX]] = [cards[randomIDX], cards[i]];
+        }
     },
     compareCards() {
         if (this.firstCard.dataset.name === this.secondCard.dataset.name) {
@@ -26,15 +33,26 @@ const memory = {
             this.firstCard.classList.add(s.flippedClass);
             this.secondCard.classList.add(s.flippedClass);
         }
-    }, play(evt) {
+        this.firstCard = null;
+        this.secondCard = null;
 
+    }, startTimer() {
         if (this.intervalID === null) {
-
             this.intervalID = setInterval(() => {
                 this.updateTime();
             }, 1000);
         }
+    },
+    isPlaying() {
+        return this.firstCard !== null && this.secondCard !== null
+    },
+    play(evt) {
 
+        if (this.isPlaying()) {
+            return
+        }
+
+        this.startTimer();
         evt.currentTarget.classList.remove(s.flippedClass);
         if (this.firstCard === null && this.secondCard === null) {
             this.firstCard = evt.currentTarget;
@@ -51,27 +69,47 @@ const memory = {
                 this.play(evt);
             });
         });
+
+        this.formElement.addEventListener('submit', (evt) => {
+            evt.preventDefault();
+            this.dialogElement.close();
+            this.shuffleCardElements();
+            this.generateCardElements();
+            this.addEventListeners();
+            this.remainingTime = s.maxTimeLeft;
+            this.displayTime();
+            this.stopTimer();
+            this.gameStatus.reset();
+        });
     },
     generateCardElements() {
+        this.cardContainerElement.innerHTML = "";
         for (const card of cards) {
             // TODO : Move to <template> in HTML
             this.cardContainerElement.insertAdjacentHTML('beforeend', s.generateCardElement(card));
         }
     },
-    updateTime() {
+    stopTimer() {
+        clearInterval(this.intervalID);
+        this.intervalID = null;
+    }, updateTime() {
         this.remainingTime--;
         if (this.remainingTime === 0) {
-            clearInterval(this.intervalID);
-            this.intervalID = null;
+            this.stopTimer();
+            this.gameOver();
         }
         this.displayTime();
     },
     displayTime() {
         const minutes = Math.trunc(this.remainingTime / 60);
         const seconds = this.remainingTime % 60;
-
         this.timerElement.textContent = `${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
     },
+
+    gameOver() {
+        this.dialogElement.showModal();
+        this.feedbackElement.textContent = s.getFeedback(this.gameStatus.goodCards, this.gameStatus.wrongCards, s.maxTimeLeft - this.remainingTime)
+    }
 }
 
 memory.init();

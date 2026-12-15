@@ -3,7 +3,7 @@ export const settings = {
     timerSelector: '.timer',
     cardSelector: '.card',
     flipDelay: 2000,
-    maxTimeLeft: 300,
+    maxTimeLeft: 10,
     dialogSelector: '.play-again',
     feedbackSelector: '.feedback',
     formSelector: '.play-again__form',

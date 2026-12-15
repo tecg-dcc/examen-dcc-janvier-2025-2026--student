@@ -5,27 +5,30 @@ import {cards} from "./cards";
 const memory = {
     init() {
         this.gameStatus = new GameState();
-        this.firstCard = null;
-        this.secondCard = null;
         this.cardContainerElement = document.querySelector(s.cardContainerSelector);
         this.dialogElement = document.querySelector(s.dialogSelector);
         this.feedbackElement = document.querySelector(s.feedbackSelector);
         this.timerElement = document.querySelector(s.timerSelector);
         this.formElement = document.querySelector(s.formSelector);
-        this.remainingTime = s.maxTimeLeft;
-        this.intervalID = null;
-        this.shuffleCardElements();
+        this.reset();
+    },
+    reset() {
+        this.firstCard = null;
+        this.secondCard = null;
+        this.dialogElement.close();
+        this.shuffleCard();
         this.generateCardElements();
         this.addEventListeners();
+        this.remainingTime = s.maxTimeLeft;
         this.displayTime();
-    },
-    shuffleCardElements() {
+        this.stopTimer();
+        this.gameStatus.reset();
+    }, shuffleCard() {
         for (let i = 0; i < cards.length; i++) {
             const randomIDX = Math.floor(Math.random() * cards.length);
             [cards[i], cards[randomIDX]] = [cards[randomIDX], cards[i]];
         }
-    },
-    compareCards() {
+    }, compareCards() {
         if (this.firstCard.dataset.name === this.secondCard.dataset.name) {
             this.gameStatus.goodCards += 2;
         } else {
@@ -42,11 +45,9 @@ const memory = {
                 this.updateTime();
             }, 1000);
         }
-    },
-    isPlaying() {
+    }, isPlaying() {
         return this.firstCard !== null && this.secondCard !== null
-    },
-    play(evt) {
+    }, play(evt) {
 
         if (this.isPlaying()) {
             return
@@ -72,24 +73,15 @@ const memory = {
 
         this.formElement.addEventListener('submit', (evt) => {
             evt.preventDefault();
-            this.dialogElement.close();
-            this.shuffleCardElements();
-            this.generateCardElements();
-            this.addEventListeners();
-            this.remainingTime = s.maxTimeLeft;
-            this.displayTime();
-            this.stopTimer();
-            this.gameStatus.reset();
+            this.reset();
         });
-    },
-    generateCardElements() {
+    }, generateCardElements() {
         this.cardContainerElement.innerHTML = "";
         for (const card of cards) {
             // TODO : Move to <template> in HTML
             this.cardContainerElement.insertAdjacentHTML('beforeend', s.generateCardElement(card));
         }
-    },
-    stopTimer() {
+    }, stopTimer() {
         clearInterval(this.intervalID);
         this.intervalID = null;
     }, updateTime() {
@@ -99,13 +91,11 @@ const memory = {
             this.gameOver();
         }
         this.displayTime();
-    },
-    displayTime() {
+    }, displayTime() {
         const minutes = Math.trunc(this.remainingTime / 60);
         const seconds = this.remainingTime % 60;
         this.timerElement.textContent = `${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
     },
-
     gameOver() {
         this.dialogElement.showModal();
         this.feedbackElement.textContent = s.getFeedback(this.gameStatus.goodCards, this.gameStatus.wrongCards, s.maxTimeLeft - this.remainingTime)

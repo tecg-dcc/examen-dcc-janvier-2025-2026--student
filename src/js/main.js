@@ -78,21 +78,10 @@ const memory = {
         this.cardContainerElement.innerHTML = "";
 
         for (const card of cards) {
-            // 1. cloner un element à partir de l'élément template
-            // 2 Adapter l'élément... 3 endroits à changer
-            // a. changer data-name
-            // b. changer src de l'img
-            // c. changer l'attribut alt de l'image
-            // 3. Mettre l'élément (qui vient d'être crée) dans le DOM
-            // 1.
             const cardElement = this.templateContent.cloneNode(true).querySelector('div');
-            // 1.a
             cardElement.setAttribute('data-name', card.name);
-            // 1.b
             cardElement.querySelector('img').src = './img/' + card.path;
-            // 1.c
             cardElement.querySelector('img').alt = "Logo de " + card.name
-
             cardElement.addEventListener('click', (evt) => {
                 this.play(evt);
             });

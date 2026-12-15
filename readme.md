@@ -22,7 +22,7 @@ Voici une version corrigée et améliorée au format Markdown :
 1. Créez une classe `GameStatus` dans le fichier `src/js/GameStatus.js` qui gère l'état du jeu. Cette classe doit  
    inclure :
     - Un constructeur qui initialise l’état du jeu (`goodCards`, `wrongCards`).
-    - Une méthode `reset` qui réinitialise l’état du jeu.
+    - Une méthode `reset` qui réinitialise l’état de la classe.
 
 2. Commencez par mélanger le tableau `cards` défini dans `card.js`.
 

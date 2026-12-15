@@ -1,15 +1,22 @@
 {
-  "name": "memory",
+  "name": "examen-dcc-janvier-2025-2026--student",
   "version": "1.0.0",
-  "description": "examen-dcc-janvier-2025-2026",
+  "description": "> Examen DCC — janvier 2026",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "author": "Daniel <daniel.schreurs@hepl.be>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tecg-dcc/examen-dcc-janvier-2025-2026--student.git"
+  },
+  "author": "",
   "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/tecg-dcc/examen-dcc-janvier-2025-2026--student/issues"
+  },
+  "homepage": "https://github.com/tecg-dcc/examen-dcc-janvier-2025-2026--student#readme",
   "devDependencies": {
-    "sass-embedded": "^1.93.2",
-    "vite": "^7.1.12"
+    "vite": "^8.4.3"
   }
 }
